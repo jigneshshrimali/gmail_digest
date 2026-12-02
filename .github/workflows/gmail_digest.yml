@@ -3,10 +3,16 @@ name: Gmail Digest
 on:
   schedule:
     # GitHub cron is in UTC. IST = UTC+5:30
-    - cron: "30 1 * * *"    # 07:00 IST
-    - cron: "30 13 * * *"   # 19:00 IST
-    - cron: "25 17 * * *"   # 22:55 IST
-  workflow_dispatch:         # lets you run it manually from the Actions tab
+    - cron: "37 1 * * *"    # 07:07 IST
+    - cron: "37 13 * * *"   # 19:07 IST
+  workflow_dispatch:         # manual run from the Actions tab
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gmail-digest
+  cancel-in-progress: false
 
 jobs:
   digest:
