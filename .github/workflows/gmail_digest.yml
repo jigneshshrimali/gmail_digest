@@ -5,6 +5,7 @@ on:
     # GitHub cron is in UTC. IST = UTC+5:30
     - cron: "37 1 * * *"    # 07:07 IST
     - cron: "37 13 * * *"   # 19:07 IST
+    - cron: "18 7 * * *" # 12:48 IST
   workflow_dispatch:         # manual run from the Actions tab
 
 permissions:
